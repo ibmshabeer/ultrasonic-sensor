@@ -1,0 +1,6 @@
+{
+  "name": "Smart Ultrasonic Distance Monitoring System",
+  "description": "Real-time IoT distance monitoring dashboard using ESP32, HC-SR04 ultrasonic sensor, and ThingSpeak cloud telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

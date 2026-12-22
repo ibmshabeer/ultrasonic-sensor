@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-yellow: #FFD600;
+  --color-brand-yellow-soft: #FFE135;
+  --color-brand-yellow-deep: #E5C000;
+  --color-brand-red: #D50000;
+  --color-brand-red-dark: #B00000;
+  --color-brand-ink: #111111;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FFD600;
+    color: #111111;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #FFD600;
+    color: #111111;
+  }
+
+  button,
+  a,
+  input {
+    outline-color: #111111;
+  }
+}
+
+/* Smooth hardware-dashboard card entrance and value flash animations */
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes valuePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.025);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes liveBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-card-rise {
+  animation: cardRise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-value-update {
+  animation: valuePulse 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-live-blink {
+  animation: liveBlink 1.8s ease-in-out infinite;
+}
+
+/* Subtle engineering drafting grid behind the yellow canvas */
+.bg-engineering-grid {
+  background-color: #FFD600;
+  background-image:
+    linear-gradient(to right, rgba(213, 0, 0, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(213, 0, 0, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-rise,
+  .animate-value-update,
+  .animate-live-blink {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
